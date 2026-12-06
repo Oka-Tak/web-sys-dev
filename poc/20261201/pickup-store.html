@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>受取店舗の選択</title>
+</head>
+
+<body bgcolor="#e8e8e8">
+    <center>
+        <table width="90%" border="1" cellpadding="20" cellspacing="0" bgcolor="#ffffff">
+            <tr>
+                <td>
+                    <table width="100%">
+                        <tr>
+                            <td>
+                                <font size="7"><b>Y書店</b></font>
+                            </td>
+                            <td align="right">
+                                <font size="5"><a href="search.html">検索</a>　<a href="mypage.html">マイページ</a>　<a
+                                        href="cart.html">カート</a></font>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td height="600" valign="top">
+                    <font size="5">
+                        <h1>受取店舗の選択</h1>
+                        <p>店舗名などを入力</p>
+                        <form action="pickup-store.html" method="get">
+                            <table width="100%" border="1" cellpadding="15" cellspacing="0">
+                                <tr>
+                                    <th width="20%" align="left"><label for="store-keyword">店舗検索</label></th>
+                                    <td><input id="store-keyword" name="store-keyword" type="search" size="55"
+                                            placeholder="ここに文字を入力"> <button type="submit">
+                                            <font size="4">検索</font>
+                                        </button></td>
+                                </tr>
+                            </table>
+                            <br>
+                            <fieldset>
+                                <legend><b>店舗候補</b></legend>
+                                <table width="100%" border="1" cellpadding="14" cellspacing="0">
+                                    <tr>
+                                        <th width="12%">選択</th>
+                                        <th width="25%">店舗</th>
+                                        <th width="25%">在庫状況</th>
+                                        <th>利用情報</th>
+                                    </tr>
+                                    <tr>
+                                        <td align="center"><input type="radio" name="pickup-store" value="a"></td>
+                                        <td>A店</td>
+                                        <td>受取可能</td>
+                                        <td>前回利用</td>
+                                    </tr>
+                                    <tr>
+                                        <td align="center"><input type="radio" name="pickup-store" value="b"></td>
+                                        <td>B店</td>
+                                        <td>受取可能</td>
+                                        <td>以前に利用</td>
+                                    </tr>
+                                    <tr>
+                                        <td align="center"><input type="radio" name="pickup-store" value="c"></td>
+                                        <td>C店</td>
+                                        <td>受取可能</td>
+                                        <td>自宅から近い店舗</td>
+                                    </tr>
+                                </table>
+                                <p align="right"><button type="submit">
+                                        <font size="4">この店舗を選択</font>
+                                    </button></p>
+                            </fieldset>
+                        </form>
+                        <p><a href="cart.html">◀ 戻る</a></p>
+                    </font>
+                </td>
+            </tr>
+            <tr>
+                <td align="center">
+                    <font size="4">Y書店 Web客注システム PoC</font>
+                </td>
+            </tr>
+        </table>
+    </center>
+</body>
+
+</html>
