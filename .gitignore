@@ -1,0 +1,17 @@
+# --- Ruby on Rails ---
+/.bundle
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/storage/*
+!/storage/.keep
+/config/master.key
+/config/credentials/*.key
+/node_modules
+/.github/workflows/ci.yml
+/.github/dependabot.yml
+/.kamal/
+/config/deploy.yml
+/Dockerfile
+/.dockerignore
