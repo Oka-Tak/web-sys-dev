@@ -1,4 +1,5 @@
 class PagesController < ApplicationController
+  ADMIN_EMAIL_REGEX = /\A[\w+\-.]+@admin\.example\.com\z/i
   def index
   end
   def admin_detail
@@ -36,5 +37,20 @@ class PagesController < ApplicationController
   end
   def detail_submit
     redirect_to "/pages/detail", status: :see_other
+  end
+  def login_admincheck
+    email = params[:email].to_s.strip
+    password = params[:password].to_s.strip
+    if email.match?("admin")
+      if password.match?("admin")  # 管理者アドレスの場合
+        redirect_to "/pages/admin-mypage", status: :see_other
+      else
+        redirect_to "/pages/login", alert: "パスワードが一致しません", status: :see_other
+      end
+    elsif email.match?(URI::MailTo::EMAIL_REGEXP)  # 一般ユーザの場合
+      redirect_to "/pages/mypage", status: :see_other
+    else
+      redirect_to "/pages/login", alert: "メールアドレスの形式が不正です", status: :see_other
+    end
   end
 end

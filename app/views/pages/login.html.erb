@@ -10,12 +10,12 @@
 <tr><td height="600" valign="top">
 <font size="5">
 <h1>ログイン</h1>
-<%= form_with url: "/pages/mypage", method: :post do %>
+<%= form_with url: "/pages/login-admincheck", method: :post do %>
 <table width="80%" cellpadding="10">
 <tr>
 <td width="30%"><label for="email">メールアドレス</label></td>
 <td>
-<input type="email" id="email" name="email" size="40" placeholder="example@example.com" required>
+<input type="text" id="email" name="email" size="40" placeholder="example@example.com" required>
 </td>
 </tr>
 <tr>

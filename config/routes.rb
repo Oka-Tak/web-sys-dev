@@ -1,6 +1,5 @@
 Rails.application.routes.draw do
-  root "pages#index"
-  get "pages/index"
+  root "pages#login"
   get "pages/admin-detail", to: "pages#admin_detail"
   get "pages/admin-mypage", to: "pages#admin_mypage"
   get "pages/cart"
@@ -22,6 +21,7 @@ Rails.application.routes.draw do
   get "pages/store-statistics-detail", to: "pages#store_statistics_detail"
   get "pages/store-statistics", to: "pages#store_statistics"
   get "pages/user-statistics", to: "pages#user_statistics"
+  post "pages/login-admincheck", to: "pages#login_admincheck"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
