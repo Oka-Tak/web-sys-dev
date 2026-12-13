@@ -25,4 +25,16 @@ class PagesController < ApplicationController
   end
   def search
   end
+  def cart_submit
+    redirect_to "/pages/cart", status: :see_other
+  end
+  def mypage_submit
+    redirect_to "/pages/mypage", status: :see_other
+  end
+  def history_submit
+    redirect_to "/pages/history", status: :see_other
+  end
+  def detail_submit
+    redirect_to "/pages/detail", status: :see_other
+  end
 end
