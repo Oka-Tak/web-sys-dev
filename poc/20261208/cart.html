@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>カート|Y書店システムPoC</title></head>
+<body bgcolor="#e8e8e8">
+<center>
+<table width="90%" border="1" cellpadding="20" cellspacing="0" bgcolor="#ffffff">
+<tr><td>
+<table width="100%"><tr>
+<tr><td><table width="100%"><tr><td><font size="7"><b>Y書店</b></font></td><td align="right"><font size="5"><a href="search.html">検索</a>　<a href="mypage.html">マイページ</a>　<a href="cart.html">カート</a>　<a href="login.html">ログアウト</a></font></td></tr></table></td></tr>
+</tr></table>
+</td></tr>
+<tr><td height="600" valign="top">
+<font size="5">
+<h1>カート</h1>
+<form action="cart.html" method="post">
+<table width="90%" border="1" cellpadding="10" cellspacing="0">
+<tr>
+<th width="35%">書名</th>
+<th>著者</th>
+<th width="20%">価格</th>
+<th width="15%">冊数</th>
+<th width="10%">操作</th>
+</tr>
+<tr>
+<td><a href="detail.html?book_id=1">書名A</a></td>
+<td>著者A</td>
+<td>1980円</td>
+<td><input type="number" name="quantity_1" value="1" min="1" max="99"> 冊</td>
+<td align="center"><button type="submit" name="update" value="1"><font size="4">変更</font></button> <button type="submit" name="delete" value="1"><font size="4">削除</font></button></td>
+</tr>
+<tr>
+<td><a href="detail.html?book_id=2">書名B</a></td>
+<td>著者A</td>
+<td>2280円</td>
+<td><input type="number" name="quantity_2" value="1" min="1" max="99"> 冊</td>
+<td align="center"><button type="submit" name="update" value="2"><font size="4">変更</font></button> <button type="submit" name="delete" value="2"><font size="4">削除</font></button></td>
+</tr>
+</table>
+</form>
+<br>
+<table width="90%">
+<tr>
+<td align="right">
+<b>合計 2冊 4260円</b>
+</td>
+</tr>
+</table>
+<br>
+<table width="90%">
+<tr>
+<td align="left">
+    <a href="search.html">書籍を追加する</a>
+</td>
+
+<td align="right">
+    <a href="pickup-store.html">注文へ進む</a>
+</td>
+</tr>
+</table>
+</font>
+</td></tr>
+<tr><td align="center"><font size="4">Y書店システム PoC</font></td></tr>
+</table>
+</center>
+</body>
+</html>
