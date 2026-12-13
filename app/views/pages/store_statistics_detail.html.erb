@@ -1,0 +1,59 @@
+<% content_for :title, "店舗詳細|Y書店システムPoC" %>
+<center>
+<table width="90%" border="1" cellpadding="20" cellspacing="0" bgcolor="#ffffff">
+<tr>
+<td>
+<table width="100%">
+<tr>
+<td>
+<font size="7"><b>Y書店</b></font></td>
+<td align="right"><font size="5"><a href="/pages/search">検索</a>　<a href="/pages/admin-mypage">管理者メニュー</a>　<a href="/pages/login">ログアウト</a></font>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td height="600" valign="top">
+<font size="5">
+<h1>A店</h1>
+<details open>
+<summary><b>期間を選択</b></summary><br>
+<form action="/pages/store_statistics_detail" method="get">
+<label for="from">開始月</label> <input id="from" name="from" type="month">　<label
+for="to">終了月</label> <input id="to" name="to" type="month">　<button type="submit">
+<font size="4">表示</font>
+</button>
+</form>
+</details><br>
+<table width="100%" border="1" cellpadding="14" cellspacing="0">
+<tr>
+<th>売上金額</th>
+<th>売上冊数</th>
+<th>受取店舗に選ばれた回数</th>
+<th>ジャンル別売上</th>
+</tr>
+<tr>
+<td align="center" height="100">金額を表示</td>
+<td align="center">冊数を表示</td>
+<td align="center">回数を表示</td>
+<td align="center">ジャンル別の値を表示</td>
+</tr>
+</table>
+<h2>利用者分布</h2>
+<table width="100%" border="1" cellpadding="20" cellspacing="0">
+<tr>
+<td><%= image_tag "Screenshot_OpenStreetMap.png", alt="利用者分布", style="100%" %></td>
+</tr>
+</table>
+<p><a href="/pages/store-statistics">◀ 店舗統計へ戻る</a></p>
+</font>
+</td>
+</tr>
+<tr>
+<td align="center">
+<font size="4">Y書店 Web客注システム 管理者用PoC</font>
+</td>
+</tr>
+</table>
+</center>

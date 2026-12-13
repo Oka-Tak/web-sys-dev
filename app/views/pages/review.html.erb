@@ -1,0 +1,55 @@
+<% content_for :title, "レビュー投稿|Y書店システムPoC" %>
+<center>
+<table width="90%" border="1" cellpadding="20" cellspacing="0" bgcolor="#ffffff">
+<tr>
+<td>
+<table width="100%">
+<tr>
+<td>
+<font size="7"><b>Y書店</b></font>
+</td>
+<td align="right">
+<font size="5"><a href="/pages/search">検索</a>　<a href="/pages/mypage">マイページ</a>　<a href="/pages/cart">カート</a>　<a href="/pages/login">ログアウト</a></font>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td height="600" valign="top">
+<font size="5">
+<h1>レビュー投稿</h1>
+<h2>本のレビューを作成</h2>
+<%= form_with url: "/pages/detail", method: :post do %>
+<input type="hidden" name="book_id" value="1">
+<input type="hidden" name="order_id" value="0110">
+<p><label><input type="checkbox" name="anonymous"> 匿名で投稿する</label></p>
+<p>年代：<select name="age">
+<option value="10s">~10代</option><option value="20s">20代</option><option value="30s">30代</option><option value="40s">40代</option><option value="50s">50代</option><option value="60s">60代</option><option value="70s">70代~</option>
+</select></p>
+<p>性別：
+<label><input type="radio" name="gender" value="male" required> 男性</label>
+<label><input type="radio" name="gender" value="female"> 女性</label>
+<label><input type="radio" name="gender" value="other"> その他</label>
+</p>
+<p>5段階評価：
+<label><input type="radio" name="rating" value="1" required> 1</label>
+<label><input type="radio" name="rating" value="2"> 2</label>
+<label><input type="radio" name="rating" value="3"> 3</label>
+<label><input type="radio" name="rating" value="4"> 4</label>
+<label><input type="radio" name="rating" value="5"> 5</label>
+</p>
+<p>本の感想：<br><textarea name="review" rows="4" cols="40" required></textarea></p>
+<p><button type="submit"><font size="4">レビューを投稿する</font></button></p>
+<%end%>
+<p><a href="/pages/history">◀ 戻る</a></p>
+</font>
+</td>
+</tr>
+<tr>
+<td align="center">
+<font size="4">Y書店システム PoC</font>
+</td>
+</tr>
+</table>
+</center>
