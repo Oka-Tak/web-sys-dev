@@ -34,7 +34,7 @@ public class HelloController {
         return "受け取った文字列: " + keyword + " | 検索結果: " + String.join(", ", results);
     }
 
-    @GetMapping("/search-stores")
+    /*@GetMapping("/search-stores")
     public List<String> searchStores(
         @RequestParam(name = "store-keyword", defaultValue = "") String keyword
     ) {
@@ -49,5 +49,26 @@ public class HelloController {
         }
 
         return results;
+    }*/
+
+    @GetMapping("/search-stores")
+    public List<Store> searchStores(
+        @RequestParam(name = "store-keyword", defaultValue = "") String keyword
+    ) {
+        List<Store> stores = List.of(
+            new Store(1, "A店", "受取可能", "前回利用"),
+            new Store(2, "B店", "受取可能", "以前に利用"),
+            new Store(3, "C店", "受取可能", "自宅から近い店舗")
+        );
+
+        List<Store> results = new ArrayList<>();
+
+        for (Store store : stores) {
+            if (store.getName().contains(keyword)) {
+                results.add(store);
+            }
+        }
+        return results;
     }
 }
+

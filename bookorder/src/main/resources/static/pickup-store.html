@@ -52,24 +52,9 @@
                                         <th width="25%">在庫状況</th>
                                         <th>利用情報</th>
                                     </tr>
-                                    <tr id="store-a">
-                                        <td align="center"><input type="radio" name="pickup-store" value="a"></td>
-                                        <td>A店</td>
-                                        <td>受取可能</td>
-                                        <td>前回利用</td>
-                                    </tr>
-                                    <tr id="store-b">
-                                        <td align="center"><input type="radio" name="pickup-store" value="b"></td>
-                                        <td>B店</td>
-                                        <td>受取可能</td>
-                                        <td>以前に利用</td>
-                                    </tr>
-                                    <tr id="store-c">
-                                        <td align="center"><input type="radio" name="pickup-store" value="c"></td>
-                                        <td>C店</td>
-                                        <td>受取可能</td>
-                                        <td>自宅から近い店舗</td>
-                                    </tr>
+                                </thead>
+                                <tbody id="store-list">
+                                </tbody>
                                 </table>
                                 <p align="right"><button type="submit">
                                         <font size="4">この店舗を選択</font>
@@ -92,10 +77,8 @@
 <script>
 const form = document.getElementById("store-search-form");
 
-form.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const keyword = document.getElementById("store-keyword").value;
+// 店舗情報を取得して表に表示する関数
+function searchStores(keyword) {
 
     fetch("/search-stores?store-keyword=" + encodeURIComponent(keyword))
         .then(response => {
@@ -105,29 +88,41 @@ form.addEventListener("submit", function(event) {
             return response.json();
         })
         .then(data => {
-            // 店舗名とHTMLの行IDを対応させる
-            const stores = {
-                "A店": "store-a",
-                "B店": "store-b",
-                "C店": "store-c"
-            };
-
-            // まずすべての店舗を非表示にする
-            for (const id of Object.values(stores)) {
-                document.getElementById(id).hidden = true;
-            }
-
-            // 検索結果に含まれる店舗だけ表示する
-            for (const store of data) {
-                const id = stores[store];
-
-                if (id) {
-                    document.getElementById(id).hidden = false;
-                }
-            }
-
-            // 検索結果が0件の場合
+            const storeList = document.getElementById("store-list");
             const result = document.getElementById("server-result");
+
+            // 前回の検索結果を削除
+            storeList.innerHTML = "";
+
+            // Javaから取得した店舗情報を表示
+            for (const store of data) {
+                const row = document.createElement("tr");
+
+                const selectCell = document.createElement("td");
+                const radio = document.createElement("input");
+
+                radio.type = "radio";
+                radio.name = "pickup-store";
+                radio.value = store.id;
+
+                selectCell.appendChild(radio);
+
+                const nameCell = document.createElement("td");
+                nameCell.textContent = store.name;
+
+                const stockCell = document.createElement("td");
+                stockCell.textContent = store.stock ?? "";
+
+                const usageCell = document.createElement("td");
+                usageCell.textContent = store.usage ?? "";
+
+                row.appendChild(selectCell);
+                row.appendChild(nameCell);
+                row.appendChild(stockCell);
+                row.appendChild(usageCell);
+
+                storeList.appendChild(row);
+            }
 
             if (data.length === 0) {
                 result.textContent = "該当する店舗がありません";
@@ -137,10 +132,24 @@ form.addEventListener("submit", function(event) {
         })
         .catch(error => {
             console.error("検索エラー:", error);
+
             document.getElementById("server-result").textContent =
                 "検索中にエラーが発生しました";
         });
+}
+
+// 検索ボタンが押されたとき
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const keyword = document.getElementById("store-keyword").value;
+
+    searchStores(keyword);
 });
+
+// ページを開いたとき
+searchStores("");
+
 </script>
 
 </html>
