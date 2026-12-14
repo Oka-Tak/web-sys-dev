@@ -41,16 +41,49 @@ class PagesController < ApplicationController
   def login_admincheck
     email = params[:email].to_s.strip
     password = params[:password].to_s.strip
-    if email.match?("admin")
-      if password.match?("admin")  # 管理者アドレスの場合
+    if email.match?("admin") && password.match?("admin")  # 管理者アドレスの場合
         redirect_to "/pages/admin-mypage", status: :see_other
-      else
-        redirect_to "/pages/login", alert: "パスワードが一致しません", status: :see_other
-      end
-    elsif email.match?(URI::MailTo::EMAIL_REGEXP)  # 一般ユーザの場合
+        return
+    end
+
+    user = User.find_by(email: email)
+
+    if user.present? && user.password == password  # 一般ユーザの場合
+      session[:user_id] = user.id
       redirect_to "/pages/mypage", status: :see_other
     else
-      redirect_to "/pages/login", alert: "メールアドレスの形式が不正です", status: :see_other
+      redirect_to "/pages/login", alert: "メールアドレスかパスワードが不正です", status: :see_other
+    end
+  end
+  def user_statistics
+    total_count = User.count
+    # ラベルと範囲の定義
+    age_groups = [
+      { label: "~10代", range: 0..19 },
+      { label: "20代",  range: 20..29 },
+      { label: "30代",  range: 30..39 },
+      { label: "40代",  range: 40..49 },
+      { label: "50代",  range: 50..59 },
+      { label: "60代",  range: 60..69 },
+      { label: "70代~", range: 70..120 }
+    ]
+
+    @stats = age_groups.map do |group|
+      if total_count > 0
+        # 割合を算出
+        male_cnt   = User.where(age: group[:range], gender: "男性").count
+        female_cnt = User.where(age: group[:range], gender: "女性").count
+        other_cnt  = User.where(age: group[:range], gender: "その他").count
+
+        {
+          label:  group[:label],
+          male:   (male_cnt.to_f / total_count * 100).round(1),
+          female: (female_cnt.to_f / total_count * 100).round(1),
+          other:  (other_cnt.to_f / total_count * 100).round(1)
+        }
+      else
+        { label: group[:label], male: 0.0, female: 0.0, other: 0.0 }
+      end
     end
   end
 end
