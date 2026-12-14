@@ -10,6 +10,12 @@ import java.util.ArrayList;
 @RestController
 public class HelloController {
 
+    private final StoreRepository storeRepository;
+
+    public HelloController(StoreRepository storeRepository) {
+        this.storeRepository = storeRepository;
+    }
+
     @GetMapping("/hello")
     public String hello() {
         return "Hello from Spring Boot!";
@@ -55,20 +61,9 @@ public class HelloController {
     public List<Store> searchStores(
         @RequestParam(name = "store-keyword", defaultValue = "") String keyword
     ) {
-        List<Store> stores = List.of(
-            new Store(1, "A店", "受取可能", "前回利用"),
-            new Store(2, "B店", "受取可能", "以前に利用"),
-            new Store(3, "C店", "受取可能", "自宅から近い店舗")
-        );
-
-        List<Store> results = new ArrayList<>();
-
-        for (Store store : stores) {
-            if (store.getName().contains(keyword)) {
-                results.add(store);
-            }
-        }
-        return results;
+        return storeRepository.findAll().stream()
+            .filter(store -> store.getName().contains(keyword))
+            .toList();
     }
 }
 
